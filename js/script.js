@@ -28,9 +28,9 @@ $('total').addEventListener('input',()=>{st.total=$('total').value;const N=num(s
 $('saleSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.saleFee=+b.dataset.v;segSync();const S=num(st.sale);if(S)st.total=$('total').value=fmt(netOf(S));saleInfo();go()});
 document.querySelectorAll('input[inputmode=numeric]').forEach(el=>el.addEventListener('blur',()=>{const v=num(el.value);el.value=v?fmt(v):'';if(el.id in st)st[el.id]=el.value;save()}));
 
-const MH={pool:'모든 비용을 나눠 내요. 모두 정한 비율대로 받아요.',
-  fee:'수수료만 나눠 내요. 관세·메소마켓 손실은 그 방법을 고른 사람만 내요.',
-  tax:'관세만 고른 사람이 내요. 수수료·메소마켓 손실은 나눠 내요.'};
+const MH={pool:'수수료·관세·메소마켓 손실을 모두 나눠 내요.',
+  tax:'관세는 고른 사람만 내요. 수수료·메소마켓 손실은 나눠 내요.',
+  fee:'관세·메소마켓 손실은 고른 사람만 내요. 수수료만 나눠 내요.'};
 if(!MH[st.mode])st.mode='fee';
 function segSync(){
   $('saleSeg').querySelectorAll('button').forEach(b=>{const on=+b.dataset.v===st.saleFee;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -78,8 +78,7 @@ function go(){
   const forBudget=(B,m,f)=>{const P0=B/(m==='tax'?1+t:1);
     for(let P=Math.ceil(P0)+3;P>=Math.max(1,Math.floor(P0)-8);P--){const s=sim(P,m,f,t,mm,rd);if(s.pay<=B)return s}
     return sim(1,m,f,t,mm,rd)};
-  // 같이 부담할 때 쓰는 받는 방법: base 모드에서는 관세를 메소마켓으로 보고 계산
-  // 몫을 나눌 때 보는 기준: fee 모드는 관세·메소마켓 무시, tax 모드는 관세만 무시
+  // 몫을 나눌 때 보는 기준: fee(관세·메소마켓 각자)는 관세·메소마켓 무시, tax(관세만 각자)는 관세만 무시
   const em=p=>mode==='fee'||(mode==='tax'&&p.m==='tax')?'same':p.m;
   const ef=p=>st.basis==='b3'?0.03:p.f/100;
   const rc=st.people.map((p,i)=>{if(!i)return null;const m=em(p),f=ef(p);return {r:(1-f)*(m==='mm'?1-mm:1),c:m==='tax'?1+t:1}});
