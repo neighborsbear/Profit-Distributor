@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메소 분배 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>메소 분배 계산기</h1>
+  <p>받을 사람이 템을 올리고 메소를 가진 사람이 사는 방식으로 메소를 나눠요. 각자 몇 메소에 올리면 되는지 알려줘요.</p>
+</header>
+
+<main class="wrap">
+<section class="card" aria-labelledby="in-h">
+  <h2 id="in-h">입력</h2>
+  <div class="link">
+    <div class="row2">
+      <div class="field">
+        <label for="sale">판매가격 (판매 내역 금액)</label>
+        <input id="sale" inputmode="numeric" autocomplete="off" value="594,444,444">
+      </div>
+      <div class="field">
+        <span class="lbl" id="sfL">판매 수수료</span>
+        <div class="seg" id="saleSeg" role="group" aria-labelledby="sfL"><button type="button" data-v="3">3%</button><button type="button" data-v="5">5%</button></div>
+      </div>
+    </div>
+    <div class="swap" aria-hidden="true">⇅</div>
+    <div class="field" style="margin-bottom:6px">
+      <label for="total">나눌 총 메소 (실수령액)</label>
+      <input id="total" inputmode="numeric" autocomplete="off" value="564,722,222">
+      <div class="kor num" id="totalKor"></div>
+    </div>
+    <div class="hint" id="saleOut"></div>
+  </div>
+
+  <div class="field">
+    <span class="lbl" id="modeL">비용 부담</span>
+    <div class="seg modes" id="modeSeg" role="group" aria-labelledby="modeL"><button type="button" data-v="pool">같이 부담</button><button type="button" data-v="fee">수수료만 부담</button><button type="button" data-v="tax">관세만 각자</button></div>
+    <div class="hint" id="modeHint"></div>
+    <div class="fixed">관세 10% · 메소마켓 손실 1% (고정)</div>
+  </div>
+
+  <div class="field" id="basisF">
+    <span class="lbl" id="basisL">수수료 기준</span>
+    <div class="seg" id="basisSeg" role="group" aria-labelledby="basisL"><button type="button" data-v="real">실제 수수료</button><button type="button" data-v="b3">모두 3%로 계산</button></div>
+    <div class="hint" id="basisHint"></div>
+  </div>
+
+  <div class="field">
+    <span class="lbl">사람별 비율과 받는 방법</span>
+    <div class="ppl" id="ppl"></div>
+    <div class="tools">
+      <button type="button" class="btn" id="add">+ 사람 추가</button>
+      <button type="button" class="btn" id="even">똑같이 나누기</button>
+      <span class="sumok" id="sumok"></span>
+    </div>
+    <div class="hint">최종으로 받는 금액의 비율이에요. 합이 100이 아니어도 비율대로 계산해요.</div>
+  </div>
+
+  <details>
+    <summary>받는 방법 설명</summary>
+    <p class="sub"><b>타서버 경매장 (관세)</b>: 사는 사람이 관세 10%를 더 내요. 받는 사람은 수수료를 뗀 금액을 받아요.<br>
+    <b>메소마켓 이동</b>: 같은 서버 경매장으로 받은 뒤 메소마켓으로 옮겨요. 옮길 때 1%가 사라져요.<br>
+    <b>같은 서버</b>: 수수료만 빠져요.</p>
+  </details>
+  <details class="adv">
+    <summary>소수점 처리</summary>
+    <div class="advrow"><label for="round">관세·수수료·손실</label>
+    <select id="round"><option value="floor">버림 (기본)</option><option value="round">반올림</option><option value="ceil">올림</option></select></div>
+  </details>
+
+</section>
+
+<section class="res card" aria-live="polite" aria-labelledby="res-h">
+  <h2 id="res-h">경매장에 올릴 가격</h2>
+  <div id="prices"></div>
+  <div class="share" id="share"></div>
+  <table class="tbl"><tbody id="tb"></tbody></table>
+  <p class="note" id="note"></p>
+</section>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>

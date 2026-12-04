@@ -1,0 +1,97 @@
+/* ── 기본 · 테마 ── */
+/* VOICE: 게임 속 정산 창처럼 또렷하고 실용적
+   IDEA: 메이플 경매장 '대금 수령' 창
+   PICTURE: 노란 숫자로 크게 뜨는 사람별 '경매장 등록 가격'과 최종 몫
+   COLOUR/TYPE: 청록 창 + 진한 남청 + 노란 강조, Do Hyeon 숫자 + Noto Sans KR
+   LAYOUT: 입력 왼쪽, 결과 창 오른쪽, 760px 아래는 결과가 먼저 */
+:root{color-scheme:light dark;--bg:light-dark(#e7f4f6,#0b2a33);--win:light-dark(#2a9db0,#16606e);--panel:light-dark(#ffffff,#103842);--ink:light-dark(#0b2a33,#e7f4f6);--mut:light-dark(#4d6a72,#9fbcc4);--line:light-dark(#cfe3e7,#21505b);--y:#ffe14d;--neg:light-dark(#c0392b,#ff8a7a);--pos:light-dark(#1d7a4a,#7fe0a8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ── 헤더 ── */
+.top{max-width:1160px;margin:0 auto;padding:28px max(4vw,16px) 8px}
+.top h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;color:var(--mut);max-width:66ch}
+
+/* ── 입력 ── */
+.wrap{max-width:1160px;margin:0 auto;padding:16px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h2{font-size:24px;margin:0 0 12px;line-height:1.1}
+.field{margin-bottom:14px}
+.field>label,.lbl{display:block;font-weight:500;font-size:14px;margin-bottom:4px}
+.hint{font-size:13px;color:var(--mut);margin-top:3px}
+input,select{width:100%;font:inherit;font-size:16px;padding:9px 11px;min-height:44px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:15px;min-height:44px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--win);color:#fff;font-weight:700}
+.modes button{font-size:14px;padding:6px 4px;line-height:1.25}
+.modes button+button{border-left:1.5px solid var(--line)}
+.alt{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.btn{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--win);color:#fff;border-color:var(--win)}
+.kor{font-size:13px;color:var(--mut);margin-top:3px;min-height:1.2em}
+.ppl{display:grid;gap:8px;margin:6px 0 8px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:6px;align-items:center;background:var(--bg);border-radius:10px;padding:8px}
+.pr input,.pr select{background:var(--panel);min-height:42px;padding:7px 9px}
+.pr .pct{position:relative}
+.pr .pct input{padding-right:24px;text-align:right}
+.pr .pct span{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px}
+.pr .m{grid-column:1;grid-row:2}
+.pr .fs{grid-column:2/-1;grid-row:2}
+.pr .own{grid-column:1/-1;grid-row:2;font-size:13px;color:var(--mut);padding-left:4px}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--mut);font-size:18px;cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sumok{font-size:13px;margin-left:auto}
+.warn{color:var(--neg)}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+.sub{font-size:14px;color:var(--mut)}
+.link{background:var(--bg);border-radius:12px;padding:14px 14px 12px;margin-bottom:16px}
+.swap{text-align:center;color:var(--win);font-size:20px;line-height:1;margin:-6px 0 4px}
+.fixed{display:inline-block;margin-top:6px;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.adv{border-top:0;margin-top:4px;padding-top:4px;font-size:13px;color:var(--mut)}
+.adv summary{font-weight:400;min-height:28px}
+.advrow{display:flex;align-items:center;gap:8px;margin-top:4px}
+.advrow label{flex:none}
+.advrow select{width:auto;min-height:36px;font-size:14px;padding:4px 8px}
+.mini{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:14px;margin:10px 0}
+.mini span:nth-child(even){text-align:right}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}
+.res{order:-1}
+}
+@media(max-width:480px){.pr{grid-template-columns:minmax(0,1fr) 96px 40px}
+.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row3 .field:first-child{grid-column:1/-1}
+}
+
+/* ── 결과 ── */
+.res{background:var(--win);color:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 0 -4px light-dark(#1f7a89,#0a3a44)}
+.res h2{font-size:22px;margin:0 0 10px;color:var(--y)}
+.pc{background:rgba(0,0,0,.18);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.pc .who{font-size:14px;opacity:.92;display:flex;flex-wrap:wrap;gap:4px 10px}
+.pc .line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:2px}
+.big{font-size:clamp(30px,5vw,44px);line-height:1.05;color:var(--y)}
+.pc .btn{margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.pc .kr{font-size:14px;opacity:.88}
+.share{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.share div{background:rgba(255,255,255,.12);border-radius:10px;padding:9px 12px}
+.share b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:24px;color:#fff;line-height:1.15}
+.share small{opacity:.85;font-size:13px}
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);color:var(--ink);border-radius:10px;overflow:hidden;font-size:14px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right}
+.tbl tr.h td{background:var(--bg);font-weight:700}
+.tbl tr.sum td{font-weight:700}
+.neg{color:var(--neg)}
+.pos{color:var(--pos)}
+.note{font-size:13px;opacity:.92;margin:12px 0 0}
+
